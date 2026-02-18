@@ -1,0 +1,131 @@
+body {
+  background: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+.video-container {
+  width: 700px;
+  position: relative;
+  background: black;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+video {
+  width: 100%;
+}
+
+.controls {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.video-container:hover .controls {
+  opacity: 1;
+}
+
+button, select {
+  background: transparent;
+  color: white;
+  font-size: 18px;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+button:hover {
+  background: #00e5ff;
+  transform: scale(1.2);
+}
+
+input[type="range"] {
+  cursor: pointer;
+}
+
+
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  pointer-events: auto;
+}
+
+
+#progress {
+  flex: 1;
+  height: 5px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: height 0.3s ease;
+}
+
+#progress:hover {
+  height: 8px;
+}
+
+#progress::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #00e5ff;
+  box-shadow: 0 0 10px #00e5ff;
+}
+
+.volume-bar {
+  width: 80px;
+  height: 4px;
+}
+
+
+
+.seek-indicator{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.6);
+  font-size: 40px;
+  color: white;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.show {
+  animation: popFade 0.6s ease forwards;
+}
+
+@keyframes popFade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+
+
